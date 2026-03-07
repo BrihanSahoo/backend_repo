@@ -1,5 +1,17 @@
-FROM eclipse-temurin:17-jdk
+# Use Java 17 base image
+FROM eclipse-temurin:17-jdk-jammy
+
+# Set working directory
 WORKDIR /app
+
+# Copy project files
 COPY . .
+
+# Build the application
 RUN ./mvnw clean package -DskipTests
-CMD ["java","-jar","target/*.jar"]
+
+# Expose port
+EXPOSE 8080
+
+# Run the Spring Boot jar
+CMD ["java", "-jar", "target/*.jar"]
